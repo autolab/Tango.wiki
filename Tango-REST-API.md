@@ -105,4 +105,3 @@ Response body: `{ "status": <string> }`
 
 * Construct a garbage collection mechanism that periodically removes stale output files from the lab directory.
 * `deleteJob`, which, given the `jobId`, terminates a job that is currently running or waiting to be executed.
-* Administrative Requests: `info`, `jobs`, `pool`, `prealloc`.
