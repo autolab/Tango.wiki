@@ -26,7 +26,7 @@ cd tango3 && sudo cp boto.cfg /etc/boto.cfg
 
 Following this, start the tango server by running `./tangod.py`.
 
-### Configuring an AMI for the autodriver
+### Configuring an autograding VM
 
 When an EC2 instance is created, it installs an image on that instance. This image can be one of the default Ubuntu, RHEL or Windows image, or a user-customised image, namely Amazon Machine Image (AMI). In the case of Tango, every instance created must run Ubuntu, have the autodriver installed with the right permissions and have the `autograde` user configured, so that the autodriver can run the job and produce the output, as expected. Here are the instructions to setting up this image.
 
