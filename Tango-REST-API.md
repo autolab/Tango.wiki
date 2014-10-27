@@ -7,7 +7,7 @@
 * <a href="#intro">Introduction</a>
 * <a href="#auth">Authentication</a>
 * <a href="#autograding-requests">Autograding Requests</a>
-    * <a href="#open">open</a>, <a href="#upload">upload</a>, <a href="#addJobfg">addJobfg</a>, <a href="#addJobbg">addJobbg</a>, <a href="#poll">poll</a>
+    * <a href="#open">open</a>, <a href="#upload">upload</a>, <a href="#addJob">addJob</a>, <a href="#poll">poll</a>
 * <a href="#administrative-requests">Administrative Requests</a>
 * <a href="#implementation">Implementation Notes</a>
 * <a href="#future">Future Work</a>
