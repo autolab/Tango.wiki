@@ -9,6 +9,7 @@
 * <a href="#autograding-requests">Autograding Requests</a>
     * <a href="#open">open</a>, <a href="#upload">upload</a>, <a href="#addJob">addJob</a>, <a href="#poll">poll</a>
 * <a href="#administrative-requests">Administrative Requests</a>
+    * <a href="#info">info</a>, <a href="#jobs">jobs</a>, <a href="#pool">pool</a>, <a href="#prealloc">prealloc</a>
 * <a href="#implementation">Implementation Notes</a>
 * <a href="#future">Future Work</a>
 
