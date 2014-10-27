@@ -98,9 +98,9 @@ Response body: `{ "status": <string> }`
 
 ### <a id="implementation">Implementation Notes</a> 
 
-* Tango will maintain a directory for each of the labs in a course, which is created by `open`. All output files are stored within an `output` folder in this directory. Besides the runtime job queue, no other state is necessary.
+Tango will maintain a directory for each of the labs in a course, which is created by `open`. All output files are stored within an `output` folder in this directory. Besides the runtime job queue, no other state is necessary.
 
-    At autograding time, Tango will copy files specified by the `files` parameter in `addJob` to the VM. When the VM finishes, it will copy the output file back to the lab directory.
+At autograding time, Tango will copy files specified by the `files` parameter in `addJob` to the VM. When the VM finishes, it will copy the output file back to the lab directory.
 
 ### <a id="future">Future Work</a> 
 
