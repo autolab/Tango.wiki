@@ -1,53 +1,61 @@
 ### Introduction
 
-This page documents the steps taken to set up the Tango service on AWS. There are two components: (1) setting up the Tango server, and (2) creating an image that can run the autodriver. By the end of this set up, it should be possible to use the Tango client to run the test jobs (job1 to job7) on the Tango service.
+Tango is a job dispatching service with a REST API. More can be learned about the REST API [here](https://github.com/autolab/Tango/wiki/Tango-REST-API). In order to allow jobs to be run on a cluster of machines, two things must be achieved:
+
+1. The VMMS API must be implemented for that platform such as KVM, OpenStack, Xen, Docker etc. The VMMS API has been implemented for EC2.
+2. Machines on that platform must be bootstrapped so that the autodriver can run jobs on these machines.
+
+This document outlines the steps taken to set up the Tango service on AWS. By the end of this set up, it should be possible to use the Tango client to run the test jobs (job1 to job7) on the Tango service.
 
 
 ### Setting up the Tango server
 
-To set up a Tango server from a vanilla EC2 instance running Ubuntu 12.04, install git, gcc, make, Thrift dependencies and Thrift.
+1. Obtain the source code.
 
+    ```sh
+    git clone https://github.com/autolab/Tango.git
+    ```
 
-```
-sudo apt-get update
-sudo apt-get install git gcc make
-sudo apt-get install libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev automake libtool flex bison pkg-config g++ libssl-dev # install dependencies for the Apache Thrift compiler
-wget http://www.trieuvan.com/apache/thrift/0.9.1/thrift-0.9.1.tar.gz # download the Thrift binaries
-sudo tar -xvzf thrift-0.9.1.tar.gz
-cd thrift-0.9.1
-sudo ./configure
-sudo make
-sudo make install
-thrift -version # prints Thrift version upon successful installation
-# Remove all Thrift binaries after successfully installing Thrift (optional)
-git clone https://github.com/autolab/tango3.git # From home directory
-cd tango3 && sudo cp boto.cfg /etc/boto.cfg
-```
+2. Place your AWS boto config file in `/etc/boto.cfg`
 
-Following this, start the tango server by running `./tangod.py`.
+3. Specify the configurations.
 
-### Configuring an autograding VM
+    * Enter the AWS EC2 constants under part 4.
 
-When an EC2 instance is created, it installs an image on that instance. This image can be one of the default Ubuntu, RHEL or Windows image, or a user-customised image, namely Amazon Machine Image (AMI). In the case of Tango, every instance created must run Ubuntu, have the autodriver installed with the right permissions and have the `autograde` user configured, so that the autodriver can run the job and produce the output, as expected. Here are the instructions to setting up this image.
+    * Create a `courselabs` directory and assign that path to `Config.COURSELABS`.
+4. Run the Tango server
 
-* Create a t1.micro instance and choose the Ubuntu 64-bit AMI from the AWS console.
-* Copy all contents from the autodriver directory in the tango3 repository onto the newly created instance.
-* Install `make` and `gcc`.
-* On the newly created EC2 instance, go into the autodriver directory and run `make clean && make`
-* Copy the binary into the `bin`: `cp autodriver /usr/bin/autodriver`
-* Update the following files by referring to an existing VM running a `rhel.img`:
-* Create a key for user `autograde` in `/etc/passwd` [(more info)](http://www.cyberciti.biz/faq/understanding-etcpasswd-file-format/)
-* Assign a group ID for user `autograde` in `/etc/group` [(more info)](http://www.cyberciti.biz/faq/understanding-etcshadow-file/)
-* Include log in credentials for user `autograde` in `/etc/shadow` [(more info)](http://www.cyberciti.biz/faq/understanding-etcgroup-file/)
-* Create `/home/autograde` and change its owner and group to autograde
+    ```sh
+    make startTango
+    ```
 
-`chown autograde autograde`
+### Bootstrapping an Autograding VM
 
-`chown :autograde autograde`
+In the case of Tango, every autograding VM must have the autodriver binary installed and have the `autograde` user created, so that the Tango can invoke the autodriver to run the job and produce the output, as expected. Here are the instructions to the bootstrap process.
 
-* From the AWS console, right click on the instance and create an image.
+1. Create a t1.micro instance and choose the Ubuntu 64-bit AMI from the AWS console.
 
-In `tango3/config.py`, set the `DEFAULT_AMI` value to be the ID of the newly created image.
+2. Copy all contents from the `Tango/autodriver` directory to the newly created instance.
+3. On the newly created EC2 instance, compile the autodriver
+
+    ```sh
+    cd autodriver/
+    make clean; make
+    cp autodriver /usr/bin/autodriver
+    ```
+    
+4. Create the `autograde` Linux user.
+5. Create the autograde directory and change its owner and group to `autograde`
+
+    ```sh
+    mkdir /home/autograde
+    chown autograde autograde
+    chown :autograde autograde
+    ```
+
+6. From the AWS console, right click on the instance and create an image.
+
+In `config.py`, set the `DEFAULT_AMI` value to be the ID of the newly created image.
 
 ### Running the jobs
 
