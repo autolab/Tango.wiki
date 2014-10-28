@@ -26,6 +26,7 @@ This document outlines the steps taken to set up the Tango service on AWS. By th
 4. Run the Tango server
 
     ```sh
+    cd Tango
     make startTango
     ```
 
