@@ -36,7 +36,7 @@ In the case of Tango, every autograding VM must have the autodriver binary insta
 
 1. Create a t1.micro instance and choose the Ubuntu 64-bit AMI from the AWS console.
 
-2. Copy all contents from the `Tango/autodriver` directory to the newly created instance.
+2. Copy all contents from the `Tango/autodriver/` directory to the newly created instance.
 3. On the newly created EC2 instance, compile the autodriver
 
     ```sh
