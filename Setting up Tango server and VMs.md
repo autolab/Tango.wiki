@@ -1,12 +1,12 @@
 ### Contents
-* [Introduction] (#introduction)
+* [Introduction] (#intro)
 * [Setting up the Tango server] (#server)
 * <a href="#vm"> Setting up Tango VMs </a>
 * <a href="#local"> Using Tango locally </a>
 * <a href="#ec2"> Using Tango on Amazon EC2 </a>
 * <a href="test"> Running a sample job </a>
 
-### Introduction
+### <a name="intro"> Introduction </a>
 
 Tango is a job dispatching service with a REST API. More can be learned about the REST API [here](https://github.com/autolab/Tango/wiki/Tango-REST-API). In order to allow jobs to be run on a cluster of machines, two things must be achieved:
 
