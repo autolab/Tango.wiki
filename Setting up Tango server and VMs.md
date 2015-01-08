@@ -1,6 +1,6 @@
 ### Contents
 * [Introduction] (#introduction)
-* <a href="#server"> Setting up the Tango server </a>
+* [Setting up the Tango server] (#server)
 * <a href="#vm"> Setting up Tango VMs </a>
 * <a href="#local"> Using Tango locally </a>
 * <a href="#ec2"> Using Tango on Amazon EC2 </a>
@@ -15,7 +15,7 @@ Tango is a job dispatching service with a REST API. More can be learned about th
 
 This document outlines the steps taken to set up the Tango service.
 
-### <a id="server"> Setting up the Tango server </a>
+### <a name="server"> Setting up the Tango server </a>
 
 1. Obtain the source code.
 
