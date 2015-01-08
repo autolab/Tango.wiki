@@ -1,10 +1,10 @@
 ### Contents
 * [Introduction] (#intro)
 * [Setting up the Tango server] (#server)
-* <a href="#vm"> Setting up Tango VMs </a>
-* <a href="#local"> Using Tango locally </a>
-* <a href="#ec2"> Using Tango on Amazon EC2 </a>
-* <a href="test"> Running a sample job </a>
+* [Setting up Tango VMs] (#vm)
+* [Using Tango locally] (#local)
+* [Using Tango on Amazon EC2] (#ec2)
+* [Running a sample job] (#test)
 
 ### <a name="intro"> Introduction </a>
 
@@ -32,7 +32,7 @@ This document outlines the steps taken to set up the Tango service.
     make startTango
     ```
 
-### <a id="vm"> Setting up Tango VMs </a>
+### <a name="vm"> Setting up Tango VMs </a>
 
 A Tango VM must have the autodriver binary installed and have the `autograde` user created, so that the autodriver can run a job and produce the output, as expected. Currently, Tango VMs have to be Linux machines. Here are the instructions to the bootstrap process. 
 
@@ -57,7 +57,7 @@ A Tango VM must have the autodriver binary installed and have the `autograde` us
     chown :autograde autograde
     ```
 
-### <a id="local"> Using Tango locally </a>
+### <a name="local"> Using Tango locally </a>
 
 Ensure that the following files are importing `vmms.localSSH` -
 
@@ -65,7 +65,7 @@ Ensure that the following files are importing `vmms.localSSH` -
 * `Tango/worker.py`
 * `Tango/restful-tango/tangoREST.py`
 
-### <a id="ec2"> Using Tango on Amazon EC2 </a>
+### <a name="ec2"> Using Tango on Amazon EC2 </a>
 
 2. Place your AWS boto config file in `/etc/boto.cfg`
 
@@ -75,4 +75,4 @@ Ensure that the following files are importing `vmms.localSSH` -
 
 In `config.py`, set the `DEFAULT_AMI` value to be the ID of the newly created image.
 
-### <a id="test"> Running a sample job </a>
+### <a name="test"> Running a sample job </a>
