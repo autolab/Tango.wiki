@@ -79,4 +79,5 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 4. Enter the AWS constants under part 4 of `Tango/config.py`
     * Set the `DEFAULT_AMI` value to be the ID of the newly created image.
 
-### <a name="test"> Running a sample job </a>
+### <a name="test"> Running a sample job with cURL</a>
+
