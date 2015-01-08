@@ -6,7 +6,7 @@
 * <a href="#ec2"> Using Tango on Amazon EC2 </a>
 * <a href="test"> Running a sample job </a>
 
-### <a id="intro"> Introduction </a>
+### <div id="intro"> Introduction </div>
 
 Tango is a job dispatching service with a REST API. More can be learned about the REST API [here](https://github.com/autolab/Tango/wiki/Tango-REST-API). In order to allow jobs to be run on a cluster of machines, two things must be achieved:
 
