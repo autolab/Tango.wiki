@@ -8,9 +8,11 @@
 
 ### <a name="intro"> Introduction </a>
 
-Tango is a job dispatching service with a REST API. More can be learned about the REST API [here](https://github.com/autolab/Tango/wiki/Tango-REST-API). In order to allow jobs to be run on a cluster of machines, two things must be achieved:
+Tango is a job dispatching service with a REST API. More can be learned about the REST API [here](https://github.com/autolab/Tango/wiki/Tango-REST-API). In order to run jobs on a cluster of machines, the following needs to be done:
 
-1. The VMMS API must be implemented for that platform such as KVM, OpenStack, Xen, Docker etc. The VMMS API has been implemented to run jobs locally and on Amazon EC2 in `vmms/localSSH.py` and `vmms/ec2SSH.py`, respectively.
+1. The VMMS API must be implemented for that platform such as KVM, OpenStack, Xen, Docker etc. 
+
+* The VMMS API has been implemented to run jobs locally and on Amazon EC2 in `vmms/localSSH.py` and `vmms/ec2SSH.py`, respectively.
 2. Machines on that platform must be bootstrapped so that the autodriver can run jobs on these machines. The same must be done in order to run jobs locally.
 
 This document outlines the steps taken to set up the Tango service.
