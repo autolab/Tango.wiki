@@ -1,5 +1,5 @@
 ### Contents
-* <a href="#intro"> Introduction </a>
+* [Introduction] (#intro)
 * <a href="#server"> Setting up the Tango server </a>
 * <a href="#vm"> Setting up Tango VMs </a>
 * <a href="#local"> Using Tango locally </a>
