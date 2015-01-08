@@ -26,13 +26,6 @@ This document outlines the steps needed to set up the Tango service.
 
 2. Create a `courselabs` directory and assign that path to `Config.COURSELABS` in `config.py`.
 
-3. Run the Tango server
-
-    ```sh
-    cd Tango
-    make startTango
-    ```
-
 ### <a name="vm"> Setting up Tango VMs </a>
 
 A Tango VM must have the autodriver binary installed and have the `autograde` user created, so that the autodriver can run a job and produce the output, as expected. Currently, Tango VMs have to be Linux machines. Here are the instructions to the bootstrap process. 
@@ -81,3 +74,46 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
 ### <a name="test"> Running a sample job with cURL</a>
 
+1. Run the Tango server. The server is running at the port defined in `Tango/config.py`. The default port is 3000.
+
+    ```sh
+    cd Tango
+    make startTango
+    ```
+
+2. Add a key, say `test`, to `Tango/restful-tango/tangoREST.py`. 
+
+3. Open a `courselab`
+
+    ```sh
+    curl localhost:3000/open/test/testCourselab/
+    ```
+
+4. Upload files necessary for the job.
+
+    ```sh
+    curl -H "Filename: hello.sh" --data-binary "@/path/to/Tango/clients/job1/hello.sh" localhost:3000/upload/test/testCourselab/
+    curl -H "Filename: Makefile" --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" localhost:3000/upload/test/testCourselab/
+    ```
+
+5. Add the job to the queue.
+
+    ```sh
+    curl -H "Content-Type: application/json" -d '{"image" : "rhel", "files" : ["hello.sh", "Makefile"], "jobName" : "tango_test", "timeout" :  60, "max_kb" : 512, "output_file" : "job1.out"}' localhost:3000/addJob/test/testCourselab/
+    ```
+
+6. Get job output.
+
+    ```sh
+    curl localhost:3000/poll/test/testCourselab/job1.out/
+    ```
+
+The output should something like this:
+
+    ```sh
+    Autograder [Thu Jan  8 23:20:21 2015]: Received job tango_test:9
+    Autograder [Thu Jan  8 23:20:23 2015]: Success: Autodriver returned normally
+    Autograder [Thu Jan  8 23:20:23 2015]: Here is the output from the autograder:
+    ---
+    ...
+    ```
