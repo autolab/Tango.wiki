@@ -115,3 +115,4 @@ The output should something like this:
     Autograder [Thu Jan  8 23:20:23 2015]: Success: Autodriver returned normally
     Autograder [Thu Jan  8 23:20:23 2015]: Here is the output from the autograder:
     ---
+    ...
