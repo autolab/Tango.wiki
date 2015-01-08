@@ -110,10 +110,8 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
 The output should something like this:
 
-    ```sh
+
     Autograder [Thu Jan  8 23:20:21 2015]: Received job tango_test:9
     Autograder [Thu Jan  8 23:20:23 2015]: Success: Autodriver returned normally
     Autograder [Thu Jan  8 23:20:23 2015]: Here is the output from the autograder:
     ---
-    ...
-    ```
