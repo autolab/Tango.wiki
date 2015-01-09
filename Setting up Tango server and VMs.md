@@ -61,7 +61,7 @@ Ensure that the following files are importing `vmms.localSSH` -
 
 ### <a name="ec2"> Using Tango on Amazon EC2 </a>
 
-To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 instances and it must have reference to an AMI that represents the Tango VM.
+To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 instances and it must have reference to an image that represents the Tango VM.
 
 1. Enter your AWS credentials in `/etc/boto.cfg`.
 
