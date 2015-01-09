@@ -108,7 +108,7 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
     curl localhost:3000/poll/test/testCourselab/job1.out/
     ```
 
-The output should something like this:
+The output should look something like this:
 
 
     Autograder [Thu Jan  8 23:20:21 2015]: Received job tango_test:9
