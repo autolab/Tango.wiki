@@ -92,14 +92,25 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 4. Upload files necessary for the job.
 
     ```sh
-    curl -H "Filename: hello.sh" --data-binary "@/path/to/Tango/clients/job1/hello.sh" localhost:3000/upload/test/testCourselab/
-    curl -H "Filename: Makefile" --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" localhost:3000/upload/test/testCourselab/
+    curl -H "Filename: hello.sh" \
+    --data-binary "@/path/to/Tango/clients/job1/hello.sh" \
+    localhost:3000/upload/test/testCourselab/
+    curl -H "Filename: Makefile" \
+    --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" \
+    localhost:3000/upload/test/testCourselab/
     ```
 
 5. Add the job to the queue.
 
     ```sh
-    curl -H "Content-Type: application/json" -d '{"image" : "rhel", "files" : ["hello.sh", "Makefile"], "jobName" : "tango_test", "timeout" :  60, "max_kb" : 512, "output_file" : "job1.out"}' localhost:3000/addJob/test/testCourselab/
+    curl -H "Content-Type: application/json" -d \ 
+    '{"image" : "rhel", \
+      "files" : ["hello.sh", "Makefile"], \
+      "jobName" : "tango_test", \
+      "timeout" :  60, \
+      "max_kb" : 512, \
+      "output_file" : "job1.out"}' \
+    localhost:3000/addJob/test/testCourselab/
     ```
 
 6. Get job output.
