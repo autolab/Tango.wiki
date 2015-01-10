@@ -93,11 +93,11 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
     ```sh
     curl -H "Filename: hello.sh" \
-    --data-binary "@/path/to/Tango/clients/job1/hello.sh" \
-    localhost:3000/upload/test/testCourselab/
+      --data-binary "@/path/to/Tango/clients/job1/hello.sh" \
+      localhost:3000/upload/test/testCourselab/
     curl -H "Filename: Makefile" \
-    --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" \
-    localhost:3000/upload/test/testCourselab/
+      --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" \
+      localhost:3000/upload/test/testCourselab/
     ```
 
 5. Add the job to the queue.
