@@ -104,7 +104,7 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
     ```sh
     curl -H "Content-Type: application/json" -d \ 
-    '{"image" : "rhel", \
+    '{"image" : "rhel.img", \
       "files" : ["hello.sh", "Makefile"], \
       "jobName" : "tango_test", \
       "timeout" :  60, \
