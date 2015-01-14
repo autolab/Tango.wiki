@@ -26,6 +26,8 @@ This document outlines the steps needed to set up the Tango service.
 
 2. Create a `courselabs` directory and assign that path to `Config.COURSELABS` in `config.py`.
 
+3. Create a directory to store VM images and assign that path to `Config.IMAGE_PATH` in `config.py`.
+
 ### <a name="vm"> Setting up Tango VMs </a>
 
 A Tango VM must have the autodriver binary installed and have the `autograde` user created, so that the autodriver can run a job and produce the output, as expected. Currently, Tango VMs have to be Linux machines. Here are the instructions to the bootstrap process. 
