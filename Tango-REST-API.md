@@ -53,13 +53,14 @@ Request header: `POST autograde.me/addJob/key/courselab`
 Request body:  
 
     {
-      "image": <string>,           # required VM image (required)
-      "files": [ { "localFile": <string, "destFile": <string> }, ...],    # required list of filenames to be used for autograding
-      "jobName": <string>,         # required name of job
-      "output_file": <string>,     # required name of output file
-      "timeout": <int>,            # optional timeout value (secs)
-      "max_kb": <int>,             # optional max output file size (KB)
-      "callback_url": <string>     # optional URL for POST callback from server to client
+      "image": <string>,                            # required VM image
+      "files": [ { "localFile": <string, 
+                   "destFile": <string> }, ...],    # required list of files to be used for autograding
+      "jobName": <string>,                          # required name of job
+      "output_file": <string>,                      # required name of output file
+      "timeout": <int>,                             # optional timeout value (secs)
+      "max_kb": <int>,                              # optional max output file size (KB)
+      "callback_url": <string>                      # optional URL for POST callback from server to client
     }
 Response body: `{ "statusMsg": <string>, "statusId": <int>, "jobId": <int> }`
 
