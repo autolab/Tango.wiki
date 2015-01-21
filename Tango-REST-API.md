@@ -34,13 +34,7 @@ Response body:
 { 
   "statusMsg": <string>, 
   "statusId": <int>,
-  "files": [
-             {
-               "localFile": <string>,
-               "md5": <string>
-             },
-             ...
-           ]
+  "files": [ <string>, <string>, ...]
 }
 ```
 
