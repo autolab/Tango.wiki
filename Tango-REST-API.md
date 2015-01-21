@@ -29,7 +29,10 @@ A request to `open` consists of the client's key and an identifier for every lab
 
 Request header: `GET autograde.me/open/key/courselab`  
 Request body: empty  
-Response body: `{ "statusMsg": <string>, "statusId": <int> "files": [<string>, <string>, <string>, ...] }`
+Response body: 
+```
+{ "statusMsg": <string>, "statusId": <int> "files": [<string>, <string>, <string>, ...] }
+```
 
 
 #### <a id="upload">upload</a>
