@@ -31,7 +31,17 @@ Request header: `GET autograde.me/open/key/courselab`
 Request body: empty  
 Response body: 
 ```
-{ "statusMsg": <string>, "statusId": <int> "files": [<string>, <string>, <string>, ...] }
+{ 
+  "statusMsg": <string>, 
+  "statusId": <int>,
+  "files": [
+             {
+               "localFile": <string>,
+               "md5": <string>
+             },
+             ...
+           ]
+}
 ```
 
 
