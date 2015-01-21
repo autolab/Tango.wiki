@@ -54,7 +54,7 @@ Request body:
 
     {
       "image": <string>,                            # required VM image
-      "files": [ { "localFile": <string, 
+      "files": [ { "localFile": <string>, 
                    "destFile": <string> }, ...],    # required list of files to be used for autograding
       "jobName": <string>,                          # required name of job
       "output_file": <string>,                      # required name of output file
