@@ -40,21 +40,21 @@ Response body:
 
 
 #### <a id="upload">upload</a>
-After receiving a list of MD5 hashes of files that exist on the Tango server, the client can choose to upload files that are different from the ones on the Tango server that are used in autograding via successive `upload` commands. For each upload, `filename` gives the name of the file. One of these files must be `Makefile`, which needs to contain a rule called `autograde` (command to drive the autograding process). 
+After receiving a list of MD5 hashes of files that exist on the Tango server, the client can choose to upload files that are different from the ones on the Tango server via successive `upload` commands. For each upload, the client must supply a `filename` header that gives the name of the file to be uploaded. One of these files must be a Makefile, which needs to contain a rule called `autograde` (command to drive the autograding process). 
 
 Request header: `POST autograde.me/upload/key/courselab`  
 Request body: `<file>`  
 Response body: `{ "statusMsg": <string>, "statusId": <int> }`
 
 #### <a id="addJob">addJob</a>
-After uploading the appropriate files, the client uses this command to request autograding service for the files specified as `files` in `courselab` and on an instance of a particular VM `image`. One of the specified `files` needs to be the `Makefile`, which must contain a rule called `autograde`. Clients can also specify an optional timeout value (`timeout`) and maximum output file size (`max_kb`). This command is non-blocking and returns immediately with a status message. Additionally, the command accepts an optional parameter, `callback_url`. If the `callback_url` is specified, then the Tango server sends a `POST` request to the `callback_url` with the output file once the job is terminated. If the `callback_url` is not specified, the client can then send a `poll` request for the `output_file` to check the status of that job and retrieve the output file from the Tango server if autograding is complete.
+After uploading the appropriate files, the client uses this command to request autograding service for the files specified as `files` in the `courselab` and on an instance of a particular VM `image`. Each file has `localFile` and `destFile` attributes which specify what the file is called on the Tango server and what it should be called when copied over to a VM (for autograding) respectively. One of the specified `files` should have the `destFile` attribute set to `Makefile`, and the Makefile must contain a rule called `autograde`. Clients can also specify an optional timeout value (`timeout`) and maximum output file size (`max_kb`). This command is non-blocking and returns immediately with a status message. Additionally, the command accepts an optional parameter, `callback_url`. If the `callback_url` is specified, then the Tango server sends a `POST` request to the `callback_url` with the output file once the job is terminated. If the `callback_url` is not specified, the client can then send a `poll` request for the `output_file` to check the status of that job and retrieve the output file from the Tango server if autograding is complete.
 
 Request header: `POST autograde.me/addJob/key/courselab`  
 Request body:  
 
     {
       "image": <string>,           # required VM image (required)
-      "files": [<string>, ...],    # required list of filenames to be used for autograding
+      "files": [ { "localFile": <string, "destFile": <string> }, ...],    # required list of filenames to be used for autograding
       "jobName": <string>,         # required name of job
       "output_file": <string>,     # required name of output file
       "timeout": <int>,            # optional timeout value (secs)
