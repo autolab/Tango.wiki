@@ -101,7 +101,12 @@ Response body: JSON `pool` object
 Creates a pool of `num` identical instances spawned from `image` (e.g. "rhel.img). 
 
 Request header: `POST autograde.me/prealloc/key/image/num/`  
-Request body: empty  
+Request body: 
+    {
+      "vmms": <string>,                            # vmms to use (e.g. "localSSH")
+      "cores": <int>,                              # number of cores per VM
+      "memory": <int>,                             # amount of memory per VM
+    }
 Response body: `{ "status": <string> }` 
 
 ### <a id="implementation">Implementation Notes</a> 
