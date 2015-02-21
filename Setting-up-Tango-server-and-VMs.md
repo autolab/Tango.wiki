@@ -26,7 +26,7 @@ This document outlines the steps needed to set up the Tango service.
 
 2. Create a `courselabs` directory and assign that path to `Config.COURSELABS` in `config.py`.
 
-3. Create a directory to store VM images and assign that path to `Config.IMAGE_PATH` in `config.py`.
+3. Create a directory to store VM images and assign that path to `Config.TASHI_IMAGE_PATH` in `config.py`.
 
 ### <a name="vm"> Setting up Tango VMs </a>
 
