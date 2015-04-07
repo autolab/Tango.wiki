@@ -39,6 +39,6 @@ This feature is coming May 2015.
 
 Use the command-line client to send any of the jobs in the `Tango/clients/` directory. Here's an example.
 
-    ```sh
-    python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job1/ --image autograding_image
-    ```
+```sh
+python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job1/ --image autograding_image
+```
