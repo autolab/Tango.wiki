@@ -14,22 +14,22 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 2. Clone the Tango repository.
 
-```sh
-git clone https://github.com/autolab/Tango.git; cd Tango
-```
+    ```sh
+    git clone https://github.com/autolab/Tango.git; cd Tango
+    ```
 
 3. Build base autograding Docker image from root Tango directory.
 
-```sh
-docker build -t autograding_image vmms/
-```
+    ```sh
+    docker build -t autograding_image vmms/
+    ```
 
 4. Update config constants in `config.py`. The default value of `DOCKER_VOLUME_PATH` is `*`. This will create volumes within the Tango directory.
 
-```python
-VMMS_NAME = "localDocker"
-DOCKER_VOLUME_PATH = "/absolute/path/to/volumes/directory"
-```
+    ```python
+    VMMS_NAME = "localDocker"
+    DOCKER_VOLUME_PATH = "/absolute/path/to/volumes/directory"
+    ```
 
 ### <a name="dist"> Distributed Docker </a>
 
@@ -39,6 +39,6 @@ This feature is coming May 2015.
 
 Use the command-line client to send any of the jobs in the `Tango/clients/` directory. Here's an example.
 
-```sh
-python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job1/ --image autograding_image
-```
+    ```sh
+    python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job1/ --image autograding_image
+    ```
