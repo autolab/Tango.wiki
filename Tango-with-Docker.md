@@ -22,6 +22,7 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
     ```sh
     docker build -t autograding_image vmms/
+    docker images autograding_image    # Check if image built successfully and is ready to use
     ```
 
 4. Update config constants in `config.py`. The default value of `DOCKER_VOLUME_PATH` is `*`. This will create volumes within the Tango directory.
