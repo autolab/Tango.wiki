@@ -12,7 +12,7 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 1. Install docker on host machine by following instructions on the [docker installation page](https://docs.docker.com/installation/). Ensure docker is running by doing a `docker ps`.
 
-2. Clone the Tango repository.
+2. Clone the Tango repository and go to Tango root directory.
 
     ```sh
     git clone https://github.com/autolab/Tango.git; cd Tango
