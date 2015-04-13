@@ -28,6 +28,8 @@ This document outlines the steps needed to set up the Tango service.
 
 3. Create a directory to store VM images and assign that path to `Config.TASHI_IMAGE_PATH` in `config.py`.
 
+4. Populate `Config.KEYS` in `config.py` with some keys that the client will need to know to send autograding jobs to Tango.
+
 ### <a name="vm"> Setting up Tango VMs </a>
 
 A Tango VM must have the autodriver binary installed and have the `autograde` user created, so that the autodriver can run a job and produce the output, as expected. Currently, Tango VMs have to be Linux machines. Here are the instructions to the bootstrap process. 
@@ -76,49 +78,43 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
 ### <a name="test"> Running a sample job with cURL</a>
 
-1. Run the Tango server. The server is running at the port defined in `Tango/config.py`. The default port is 3000.
+1. Run the Tango server. The server is running at the port defined in `config.py`. The default port is 3000.
 
     ```sh
-    cd Tango
-    make startTango
+    $ cd Tango
+    $ python restful-tango/server.py
     ```
 
-2. Add a key, say `test`, to `Tango/restful-tango/tangoREST.py`. 
-
-3. Open a `courselab`
+2. Open a `courselab` on Tango.
 
     ```sh
-    curl localhost:3000/open/test/testCourselab/
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab>
     ```
 
 4. Upload files necessary for the job.
 
     ```sh
-    curl -H "Filename: hello.sh" \
-      --data-binary "@/path/to/Tango/clients/job1/hello.sh" \
-      localhost:3000/upload/test/testCourselab/
-    curl -H "Filename: Makefile" \
-      --data-binary "@/path/to/Tango/clients/job1/autograde-Makefile" \
-      localhost:3000/upload/test/testCourselab/
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
+        --upload --filename </path/to/Tango/clients/job1/hello.sh>
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
+        --upload --filename </path/to/Tango/clients/job1/autograde-Makefile>
     ```
 
-5. Add the job to the queue.
+5. Add the job to the queue. Note: `localFile` is the name of the file that was uploaded and `destFile` is the name of the file that will be on the VM. One of the `destFile` attributes must be `Makefile`.
 
     ```sh
-    curl -H "Content-Type: application/json" -d \ 
-    '{"image" : "rhel.img", \
-      "files" : ["hello.sh", "Makefile"], \
-      "jobName" : "tango_test", \
-      "timeout" :  60, \
-      "max_kb" : 512, \
-      "output_file" : "job1.out"}' \
-    localhost:3000/addJob/test/testCourselab/
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
+        --addJob --infiles '{"localFile" : "hello.sh", "destFile" : "hello.sh"}' \
+        '{"localFile" : "autograde-Makefile", "destFile" : "Makefile"}' \
+        --image <image.img> --outputFile <outputFileName> \
+        --jobname <jobname> --maxsize <maxOutputSize> --timeout <jobTimeout> 
     ```
 
 6. Get job output.
 
     ```sh
-    curl localhost:3000/poll/test/testCourselab/job1.out/
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
+        --poll --outputFile <outputFileName>
     ```
 
 The output should look something like this:
