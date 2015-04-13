@@ -95,16 +95,17 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
     ```sh
     $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
-        --upload --filename </path/to/Tango/clients/job1/hello.sh>
+        --upload --filename <.../Tango/clients/job1/hello.sh>
     $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
-        --upload --filename </path/to/Tango/clients/job1/autograde-Makefile>
+        --upload --filename <.../Tango/clients/job1/autograde-Makefile>
     ```
 
 5. Add the job to the queue. Note: `localFile` is the name of the file that was uploaded and `destFile` is the name of the file that will be on the VM. One of the `destFile` attributes must be `Makefile`.
 
     ```sh
     $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> \
-        --addJob --infiles '{"localFile" : "hello.sh", "destFile" : "hello.sh"}' \
+        --addJob --infiles \
+        '{"localFile" : "hello.sh", "destFile" : "hello.sh"}' \
         '{"localFile" : "autograde-Makefile", "destFile" : "Makefile"}' \
         --image <image.img> --outputFile <outputFileName> \
         --jobname <jobname> --maxsize <maxOutputSize> --timeout <jobTimeout> 
