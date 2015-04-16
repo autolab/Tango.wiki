@@ -2,15 +2,15 @@
 
 To be able to use Redis with Tango, there are few installation and configurations you need to make. Here is a step-by-step list:
 
-* Install Redis following [the guide.](http://redis.io/topics/quickstart)
+1. Install Redis following [the guide.](http://redis.io/topics/quickstart)
 
-* Start Redis:
+2. Start Redis:
 
 ```
 $ redis-server
 ```
 
-* Edit Tango config file, `Tango/config.py`, to have `USE_REDIS = True` and fill the `REDIS_HOSTNAME` and `REDIS_PORT` variables. By default, it should look like this:
+3. Edit Tango config file, `Tango/config.py`, to have `USE_REDIS = True` and fill the `REDIS_HOSTNAME` and `REDIS_PORT` variables. By default, it should look like this:
 
 ```
     ######
@@ -21,13 +21,13 @@ $ redis-server
     REDIS_PORT = 6379
 ```
 
-* Start running tango server.
+4. Start running tango server.
 
 ```
 python restful-tango/server.py
 ```
 
-* Start running the manager.
+5. Start running the manager.
 
 ```
 python jobManager.py
