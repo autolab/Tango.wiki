@@ -37,6 +37,19 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 This feature is coming May 2015.
 
+### <a name="setup"> Setting up your environment </a>
+
+From the Tango directory:
+
+```sh
+sudo apt-get install python-pip
+pip install virtualenv
+virtualenv .
+source bin/activate
+pip install -r requirements.txt
+mkdir volumes
+```
+
 ### <a name="sample"> Run a sample job </a>
 
 First, start Tango.
