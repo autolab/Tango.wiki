@@ -55,6 +55,7 @@ mkdir volumes
 First, start Tango.
 
 ```sh
+source bin/activate
 python restful-tango/server.py
 ```
 
