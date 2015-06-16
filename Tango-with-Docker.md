@@ -25,7 +25,9 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
     docker images autograding_image    # Check if image built successfully and is ready to use
     ```
 
-4. Copy `config.template.py` to `config.py`. Then, update config constants in `config.py`. The default value of `DOCKER_VOLUME_PATH` is `*`. This will create volumes within the Tango directory.
+4. Copy `config.template.py` to `config.py`.
+
+5. Update `VMMS_NAME` and `DOCKER_VOLUME_PATH` in your new config file. The default value of `DOCKER_VOLUME_PATH` is `*`. This will create volumes within the Tango directory.
 
     ```python
     VMMS_NAME = "localDocker"
