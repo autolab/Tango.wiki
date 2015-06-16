@@ -39,6 +39,12 @@ This feature is coming May 2015.
 
 ### <a name="sample"> Run a sample job </a>
 
+First, start Tango.
+
+```sh
+python restful-tango/server.py
+```
+
 Use the command-line client to send any of the jobs in the `Tango/clients/` directory. Here's an example.
 
 ```sh
