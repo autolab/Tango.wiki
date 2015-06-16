@@ -27,11 +27,10 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 4. Copy `config.template.py` to `config.py`.
 
-5. Update `VMMS_NAME` and `DOCKER_VOLUME_PATH` in your new config file. The default value of `DOCKER_VOLUME_PATH` is `*`. This will create volumes within the Tango directory.
+5. Update `VMMS_NAME`.
 
     ```python
     VMMS_NAME = "localDocker"
-    DOCKER_VOLUME_PATH = "/absolute/path/to/volumes/directory"
     ```
 
 ### <a name="dist"> Distributed Docker </a>
