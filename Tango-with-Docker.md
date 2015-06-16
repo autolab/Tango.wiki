@@ -52,15 +52,29 @@ mkdir volumes
 
 ### <a name="sample"> Run a sample job </a>
 
-First, start Tango.
+Before running Tango, activate `virtualenv`.
 
 ```sh
+cd /path/to/Tango
 source bin/activate
+```
+
+Then, start the Tango server.
+
+```sh
 python restful-tango/server.py
 ```
 
-Use the command-line client to send any of the jobs in the `Tango/clients/` directory. Here's an example.
+From another window, use the command-line client to send any of the jobs in the `Tango/clients/` directory. Ensure that `virtualenv` has been activated. Here's an example.
 
 ```sh
 python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job1/ --image autograding_image
+```
+
+When finished with your Tango session:
+* Kill the Tango server. Python catches Ctrl-C, so you'll need to use `Ctrl-Z` followed by `kill %1` instead.
+* Deactivate `virtualenv` on the command-line:
+
+```sh
+deactivate
 ```
