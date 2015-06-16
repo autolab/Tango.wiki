@@ -27,7 +27,7 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 4. Copy `config.template.py` to `config.py`.
 
-5. Update `VMMS_NAME`.
+5. Update `VMMS_NAME` in `config.py`.
 
     ```python
     VMMS_NAME = "localDocker"
