@@ -73,7 +73,7 @@ python clients/tango-rest.py -P 3000 -k test -l docker_test --runJob clients/job
 ```
 
 When finished with your Tango session:
-* Kill the Tango server. Python catches Ctrl-C, so you'll need to use `Ctrl-Z` followed by `kill %1` instead.
+* Kill the Tango server. Python catches Ctrl-C, so you'll need to use Ctrl-Z followed by `kill %1` instead.
 * Deactivate `virtualenv` on the command-line:
 
 ```sh
