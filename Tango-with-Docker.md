@@ -2,6 +2,7 @@
 * [Introduction] (#intro)
 * [Local Docker] (#local)
 * [Distributed Docker] (#dist)
+* [Setting up your environment] (#setup)
 * [Run a sample job] (#sample)
 
 ### <a name="intro"> Introduction </a>
