@@ -35,7 +35,7 @@ This is a guide to set up Tango to run jobs in Docker containers, as opposed to 
 
 ### <a name="dist"> Distributed Docker </a>
 
-This feature is coming May 2015.
+This feature is coming July 2015.
 
 ### <a name="setup"> Setting up your environment </a>
 
