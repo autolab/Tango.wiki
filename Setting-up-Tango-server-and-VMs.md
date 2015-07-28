@@ -88,7 +88,7 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 2. Open a `courselab` on Tango.
 
     ```sh
-    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab>
+    $ python clients/tango-rest.py -P <port> -k <key> -l <courselab> -o
     ```
 
 4. Upload files necessary for the job.
