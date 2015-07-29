@@ -39,7 +39,7 @@ A Tango VM must have the autodriver binary installed and have the `autograde` us
     ```sh
     cd autodriver/
     make clean; make
-    cp autodriver /usr/bin/autodriver
+    cp -p autodriver /usr/bin/autodriver
     ```
     
 2. Create the `autograde` Linux user.
