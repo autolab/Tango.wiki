@@ -8,7 +8,7 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
 1. Enter your AWS credentials in `/etc/boto.cfg`.
 
-2. Create a new EC2 linux instance and repeat the steps to [set up a Tango VM](https://github.com/autolab/Tango/wiki/Set-up-VMs-for-Jobs).
+2. Create a new EC2 linux instance and follow the steps to [set up a Tango VM](https://github.com/autolab/Tango/wiki/Set-up-VMs-for-Jobs).
 
 3. From the AWS console, right click on the instance and create an image.
 
