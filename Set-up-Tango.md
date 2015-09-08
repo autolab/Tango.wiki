@@ -7,7 +7,7 @@ This document outlines the steps needed to set up the Tango service.
 1. Obtain the source code.
 
     ```sh
-    $ git clone https://github.com/autolab/Tango.git
+    $ git clone https://github.com/autolab/Tango.git; cd Tango
     ```
 
 2. Create a `config.py` file from the given template. 
