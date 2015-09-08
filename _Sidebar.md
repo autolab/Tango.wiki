@@ -6,7 +6,7 @@
 #### Set Up
 
 - [[Set up Tango]]
-- Set up Local Docker VMMS
+- [[Set up Local Docker VMMS]]
 - Set up Dist Docker VMMS
 - Set up Amazon EC2 VMMS
 - Set up Local VMMS
