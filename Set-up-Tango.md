@@ -7,13 +7,13 @@ This document outlines the steps needed to set up the Tango service.
 1. Obtain the source code.
 
     ```sh
-    git clone https://github.com/autolab/Tango.git
+    $ git clone https://github.com/autolab/Tango.git
     ```
 
 2. Create a `config.py` file from the given template. 
 
     ```sh
-    cp config.template.py config.py
+    $ cp config.template.py config.py
     ```
 
 3. Create a `courselabs` directory and assign that path to `Config.COURSELABS` in `config.py`.
@@ -25,12 +25,12 @@ This document outlines the steps needed to set up the Tango service.
 6. Set up your environment. From the Tango directory:
 
     ```sh
-    sudo apt-get install python-pip
-    pip install virtualenv
-    virtualenv .
-    source bin/activate
-    pip install -r requirements.txt
-    mkdir volumes
+    $ sudo apt-get install python-pip
+    $ pip install virtualenv
+    $ virtualenv .
+    $ source bin/activate
+    $ pip install -r requirements.txt
+    $ mkdir volumes
     ```
 
 ### Testing Your Setup
