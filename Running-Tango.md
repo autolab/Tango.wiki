@@ -14,7 +14,6 @@ This is a guide to starting the Tango server. If you have yet to set up Tango it
 2. Run the source script. 
 
     ```sh
-    $ cd /path/to/Tango
     $ source bin/activate
     ```
 
