@@ -14,3 +14,9 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 
 4. Enter the AWS constants under part 4 of `config.py`
     - Set the `DEFAULT_AMI` value to be the ID of the newly created image.
+
+5. Update `VMMS_NAME` in `config.py`.
+
+    ```python
+    VMMS_NAME = "localDocker"
+    ```
