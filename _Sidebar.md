@@ -5,17 +5,17 @@
 
 #### Getting Started
 
-- [[Setting up Tango]]
 - [[Tango REST API]]
 - Tango VMMS API
 - [[Tango with Redis]]
 
-#### VMMS Set-Up
+#### Set Up
 
-- Setting up Local Docker VMMS
-- Setting up Dist Docker VMMS
-- Setting up EC2 VMMS
-- Setting up Local VMMS
+- [[Setting up Tango]]
+- Set up Local Docker VMMS
+- Set up Dist Docker VMMS
+- Set up Amazon EC2 VMMS
+- Set up Local VMMS
 
 #### Testing 
 
