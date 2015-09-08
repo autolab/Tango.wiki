@@ -33,6 +33,10 @@ This document outlines the steps needed to set up the Tango service.
     $ mkdir volumes
     ```
 
+### Running Tango
+
+See [the start up guide](https://github.com/autolab/Tango/wiki/Running-Tango).
+
 ### Testing Your Setup
 
 See [the testing guide](https://github.com/autolab/Tango/wiki/Testing-Tango).
