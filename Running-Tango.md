@@ -24,9 +24,7 @@ This is a guide to starting the Tango server. If you have yet to set up Tango it
     $ python restful-tango/server.py
     ```
 
-4. When finished with your Tango session:
-* Kill the Tango server. Python catches Ctrl-C, so you'll need to use Ctrl-Z followed by `kill %1` instead.
-* Deactivate `virtualenv` on the command-line:
+4. When finished with your Tango session, kill the Tango server. Python catches Ctrl-C, so you'll need to use Ctrl-Z followed by `kill %1` instead. Then, deactivate `virtualenv` on the command-line:
 
     ```sh
     deactivate
