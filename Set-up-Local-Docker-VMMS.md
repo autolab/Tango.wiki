@@ -16,7 +16,7 @@ This is a guide to set up Tango to run jobs in a local Docker container. If you 
 
     ```sh
     $ docker build -t autograding_image vmms/
-    $ docker images autograding_image    # Check if image built successfully and is ready to use
+    $ docker images autograding_image    # Check if image built
     ```
 
 4. Update `VMMS_NAME` in `config.py`.
