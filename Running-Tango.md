@@ -32,5 +32,5 @@ The response should be:
 4. When finished with your Tango session, kill the Tango server. Python catches Ctrl-C, so you'll need to use Ctrl-Z followed by `kill %1` instead. Then, deactivate `virtualenv` on the command-line:
 
     ```sh
-    deactivate
+    $ deactivate
     ```
