@@ -11,6 +11,11 @@
 - Set up Amazon EC2 VMMS
 - Set up Local VMMS
 
+#### Deployment
+
+- [[Running Tango]]
+- Suggested Deployment
+
 #### Testing 
 
 - [[Testing Tango]]
