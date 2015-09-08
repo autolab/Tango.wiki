@@ -20,7 +20,7 @@ This document outlines the steps needed to set up the Tango service.
 
 4. Populate `Config.KEYS` in `config.py` with some keys that the client will need to know to send jobs to Tango.
 
-5. Set up a VMMS for Tango to use. To set up a VMMS for Tango, follow one of the VMMS set up guides on the wiki sidebar. The easiest VMMS to set up for Tango is the [Local Docker VMMS](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS), which will run jobs in a Docker container hosted on your local machine. Depending on the VMMS that is used, you may also need to bootstrap the VMs that are used to ensure that Tango has the appropriate permissions to run jobs on the VM. This will be specified if necessary in the corresponding VMMS set up guide.
+5. Set up a VMMS for Tango to use. To do this, follow one of the VMMS set up guides on the wiki sidebar. The easiest VMMS to set up initially is the [Local Docker VMMS](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS), which will run jobs in a local Docker container. Depending on the VMMS that is selected, you may also need to bootstrap the VMs that are used to ensure that Tango has the appropriate permissions to run jobs on the VM. This will be specified if necessary in the corresponding VMMS set up guide.
 
 6. Set up your environment. From the Tango directory:
 
