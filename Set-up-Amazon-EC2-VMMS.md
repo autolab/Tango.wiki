@@ -18,5 +18,5 @@ To run Tango on Amazon EC2, Tango must have permission to create and delete EC2 
 5. Update `VMMS_NAME` in `config.py`.
 
     ```python
-    VMMS_NAME = "localDocker"
+    VMMS_NAME = "ec2SSH"
     ```
