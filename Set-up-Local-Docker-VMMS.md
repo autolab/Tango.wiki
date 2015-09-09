@@ -6,20 +6,15 @@ This is a guide to set up Tango to run jobs in a local Docker container. If you 
 
 1. Install docker on host machine by following instructions on the [docker installation page](https://docs.docker.com/installation/). Ensure docker is running by doing a `docker ps`.
 
-2. Go to Tango root directory.
+2. Build base Docker image from root Tango directory.
 
     ```sh
-    $ cd Tango
-    ```
-
-3. Build base Docker image from root Tango directory.
-
-    ```sh
+    $ cd path/to/Tango
     $ docker build -t autograding_image vmms/
     $ docker images autograding_image    # Check if image built
     ```
 
-4. Update `VMMS_NAME` in `config.py`.
+3. Update `VMMS_NAME` in `config.py`.
 
     ```python
     VMMS_NAME = "localDocker"
