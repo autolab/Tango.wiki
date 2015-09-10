@@ -21,7 +21,7 @@ Tango was developed as a distributed grading system for [Autolab](https://github
 
 ## Using Tango
 
-Please feel free to use Tango at your school/organization. If you run into any problems while going through the steps below, you can reach the core developers at `autolab-dev@andrew.cmu.edu` and we would be happy to help.
+Please feel free to use Tango at your school/organization. If you run into any problems while going through the steps below, feel free to shoot the developers an email at `autolab-dev@andrew.cmu.edu` and we would be happy to help.
 
 1. [Follow the steps to set up Tango](https://github.com/autolab/Tango/wiki/Set-up-Tango).
 2. [Read the documentation for the REST API](https://github.com/autolab/Tango/wiki/Tango-REST-API).
