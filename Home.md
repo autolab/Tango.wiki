@@ -1,6 +1,3 @@
-Tango
-======
-
 Tango is a standalone RESTful Web service that runs and manages jobs. A job is a set of files that must satisfy the following constraints:
 
 1. There must be exactly one `Makefile` that runs the job.
