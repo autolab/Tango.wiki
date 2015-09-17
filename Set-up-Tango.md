@@ -24,7 +24,6 @@ This document outlines the steps needed to set up the Tango service.
     - [[Set up Local Docker VMMS]]
     - Set up Dist Docker VMMS
     - [[Set up Amazon EC2 VMMS]]
-    - Set up Local VMMS
 
 6. Depending on the VMMS that is selected, you may also need to manually bootstrap the VMs that are used to ensure that Tango has the appropriate permissions to run jobs on the VM. This will be specified if necessary in the corresponding VMMS set up guide.
 
