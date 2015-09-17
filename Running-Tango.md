@@ -11,7 +11,7 @@ This is a guide to starting the Tango server. If you have yet to set up Tango it
     $ source bin/activate
     ```
 
-2. Make sure your docker installation is up and ready to go. If you are using the `localDocker` VMMS, you can check this by running `docker ps`. If you don't see an error message, you should be ready to go. Otherwise, you may need to restart the docker machine that you installed earlier:
+2. Make sure your docker installation is up and ready to go. If you are using the `localDocker` VMMS, you can check this by running `docker ps`. If you don't see an error message, you should be ready to go. Otherwise, you may need to restart the docker machine that you installed earlier and link your shell to the machine:
 
     ```sh
     $ docker-machine start <default>
