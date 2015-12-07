@@ -18,13 +18,13 @@ This is a guide to starting the Tango server. If you have yet to set up Tango it
     $ eval "$(docker-machine env <default>)"
     ```
 
-3. Start the Tango Server.
+3. Start the Tango Server with an optional command-line argument for the port. If this argument is not supplied, Tango will use the port defined in `config.py`.
 
     ```sh
-    $ python restful-tango/server.py
+    $ python -m restful-tango.server <port>
     ```
 
-4. Make sure Tango is up and running. The default port that Tango starts with is 3000, although this can be changed in `config.py`.
+4. Make sure Tango is up and running. The default port that Tango starts with is 3000, although this can be changed in `config.py` or on the command-line.
     
     ```sh
     $ curl localhost:<port>
