@@ -14,7 +14,7 @@
 #### Deployment
 
 - [[Running Tango]]
-- Suggested Deployment
+- [[Suggested Deployment]]
 
 #### Testing 
 
