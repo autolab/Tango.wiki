@@ -30,14 +30,22 @@ This is a guide to setup a Tango deployment environment using Docker. It uses ng
     $ docker -it tango_deployment /bin/bash
     ```
 7. Now, inside the container running the image run the following series of commands. Again, ignore the `ERROR` during the `supervisor start` command.
+
     ```sh
     $ service supervisor start
+    ```
+    ```
     $ service nginx start
     ```
 8. Run the following command to login to the supervisord shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
-    ```sh
+
+    ```
     $ supervisorctl
+    ```
+    ```
     supervisor> start all
+    ```
+    ```
     supervisor> exit
     ```
 9. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
