@@ -1,5 +1,5 @@
 # Introduction
-This is a guide to setup a Tango deployment environment using Docker. It uses nginx and supervisord to manage Tango processes and dependencies. All requests to nginx are rerouted to one of the tango processes. See Details for more information.
+This is a guide to setup a Tango deployment environment using Docker. Make sure you have completed [these steps](https://github.com/autolab/Tango/wiki/Set-up-Tango) before starting this guide. It uses nginx and supervisord to manage Tango processes and dependencies. All requests to nginx are rerouted to one of the tango processes. See Details for more information.
 
 ## Details
 * nginx default port - 8600
