@@ -27,7 +27,7 @@ This is a guide to setup a Tango deployment environment using Docker. Make sure 
 
 6. Run the following command to run the image in a container with a bash shell.
     ```sh
-    $ docker -it tango_deployment /bin/bash
+    $ docker run -it tango_deployment /bin/bash
     ```
 7. Now, inside the container running the image run the following series of commands. Again, ignore the `ERROR` during the `supervisor start` command.
 
