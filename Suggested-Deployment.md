@@ -21,7 +21,7 @@ This is a guide to setup a Tango deployment environment using Docker. It uses ng
 4. Run the following command to build the Tango deployment image. If you see `ERROR` during the supervisor start command, ignore it; the process needs to be started manually.  
 
     ```sh
-    $ docker run --tag="tango_deployment" .
+    $ docker build --tag="tango_deployment" .
     ```
 5. Ensure the image was built by running `docker images`. It should appear in the list of images.
 
