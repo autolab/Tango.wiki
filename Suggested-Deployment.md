@@ -49,3 +49,5 @@ This is a guide to setup a Tango deployment environment using Docker. Make sure 
     supervisor> exit
     ```
 9. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
+
+10. Follow [these directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
