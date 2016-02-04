@@ -39,7 +39,7 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     $ service nginx start
     $ docker daemon &
     ```
-8. Edit the `COURSELABS` key in `config.py` to ensure that it makes sense given the context of the docker container. 
+8. Edit `config.py` with Docker container specific options (`COURSELABS` path, `OUTPUT` path, etc.)
 9. Run the following command to login to the supervisor shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
 
     ```
