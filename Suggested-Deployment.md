@@ -38,12 +38,13 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     $ service supervisor start
     $ service nginx start
     ```
-8. Run the following command to login to the supervisor shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
+8. Edit the `COURSELABS` key in `config.py` to ensure that it makes sense given the context of the docker container. 
+9. Run the following command to login to the supervisor shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
 
     ```
     $ supervisorctl
     supervisor> start all
     supervisor> exit
     ```
-9. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
-10. Follow [the directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
+10. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
+11. Follow [the directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
