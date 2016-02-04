@@ -48,5 +48,5 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     supervisor> exit
     ```
 10. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
-11. Follow [the directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
+11. Follow [these directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with setting up the localDocker VMMS for Tango within the Docker container. Note that this VMMS can be substituted for any other one on the list of supported VMMS's.
 12. Test the setup using [the testing guide](https://github.com/autolab/Tango/wiki/Testing-Tango).
