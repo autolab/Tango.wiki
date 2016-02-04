@@ -1,5 +1,5 @@
 # Introduction
-This is a guide to setup a fully self-sufficient Tango deployment environment out-of-the-box using Docker. Make sure you have completed [the steps to set up Tango](https://github.com/autolab/Tango/wiki/Set-up-Tango) before starting this guide. The suggested deployment pattern for Tango uses Nginx as a proxy and Supervisor as a process manager for Tango and its dependencies. All requests to Nginx are rerouted to a Tango process. 
+This is a guide to setup a fully self-sufficient Tango deployment environment out-of-the-box using Docker. The suggested deployment pattern for Tango uses Nginx as a proxy and Supervisor as a process manager for Tango and its dependencies. All requests to Nginx are rerouted to a Tango process. 
 
 ## Details
 * Nginx default port - 8600
@@ -14,7 +14,10 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     ```sh
     $ git clone https://github.com/autolab/Tango.git; cd Tango
     ```
-2. Ensure `config.py` has the setting `USE_REDIS=True`
+2. Create a `config.py` file from the given template. Ensure that `USE_REDIS = True`.
+    ```sh
+    $ cp config.template.py config.py
+    ```
 
 3. Install docker on host machine by following instructions on the [docker installation page](https://docs.docker.com/installation/). Ensure docker is running by doing a `docker ps`.
 
@@ -23,7 +26,7 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     ```sh
     $ docker build --tag="tango_deployment" .
     ```
-5. Ensure the image was built by running `docker images`. It should appear in the list of images.
+5. Ensure the image was built by running `docker images`; `tango_deployment` should appear in the list of images.
 
 6. Run the following command to run the image in a container with a bash shell.
     ```sh
@@ -33,19 +36,13 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
 
     ```sh
     $ service supervisor start
-    ```
-    ```
     $ service nginx start
     ```
-8. Run the following command to login to the supervisord shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
+8. Run the following command to login to the supervisor shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
 
     ```
     $ supervisorctl
-    ```
-    ```
     supervisor> start all
-    ```
-    ```
     supervisor> exit
     ```
 9. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
