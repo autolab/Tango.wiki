@@ -1,11 +1,11 @@
 # Introduction
-This is a guide to setup a Tango deployment environment using Docker. Make sure you have completed [these steps](https://github.com/autolab/Tango/wiki/Set-up-Tango) before starting this guide. It uses nginx and supervisord to manage Tango processes and dependencies. All requests to nginx are rerouted to one of the tango processes. See Details for more information.
+This is a guide to setup a fully self-sufficient Tango deployment environment out-of-the-box using Docker. Make sure you have completed [the steps to set up Tango](https://github.com/autolab/Tango/wiki/Set-up-Tango) before starting this guide. The suggested deployment pattern for Tango uses Nginx as a proxy and Supervisor as a process manager for Tango and its dependencies. All requests to Nginx are rerouted to a Tango process. 
 
 ## Details
-* nginx default port - 8600
-* tango ports - 8610, 8611
-* redis port - 6379
-* You can change any of these in the respective config files in `deployment/config/` before you build the image.
+* Nginx default port - 8600
+* Tango ports - 8610, 8611
+* Redis port - 6379
+* You can change any of these in the respective config files in `deployment/config/` before you build the `tango_deployment` image.
 
 ## Steps
 
@@ -49,5 +49,4 @@ This is a guide to setup a Tango deployment environment using Docker. Make sure 
     supervisor> exit
     ```
 9. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
-
-10. Follow [these directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
+10. Follow [the directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with running Tango in the container.
