@@ -1,5 +1,5 @@
 ### Introduction
-This page documents the API for Tango's Virtual Machine Management Systems (VMMSs). See the `vmms` directory in Tango for examples implementations of the API. 
+This page documents the API for Tango's Virtual Machine Management Systems (VMMSs). See [the vmms directory](https://github.com/autolab/Tango/tree/master/vmms) in Tango for examples implementations of the API. 
 
 ### API
 Here are the functions necessary to implement the API. Note that for certain VMMSs, some of these methods will be no-ops since the VMMS doesn't require any particular instructions to perform the specified actions. 
