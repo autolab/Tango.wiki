@@ -20,7 +20,8 @@ Waits at most `max_secs` for a VM to be ready to run jobs.
 
 #### copyIn
 
-```copyIn(self, vm, inputFiles)
+```
+copyIn(self, vm, inputFiles)
 ``` 
 Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. 
 
