@@ -9,21 +9,21 @@ Here are the functions necessary to implement the API. Note that for certain imp
 ```
 initializeVM(self, vm)
 ``` 
-Creates a new VM instance for the VMMS from `vm`, which is a `TangoMachine` object defined in `tangoObjects.py`.
+Creates a new VM instance for the VMMS based on the fields of `vm`, which is a `TangoMachine` object defined in `tangoObjects.py`.
 
 #### waitVM
 
 ```
 waitVM(self, vm, max_secs)
 ```
-Waits at most `max_secs` for a VM to be ready to run jobs. 
+Waits at most `max_secs` for a VM to be ready to run jobs. Returns an error if the VM is not ready after `max_secs`.
 
 #### copyIn
 
 ```
 copyIn(self, vm, inputFiles)
 ``` 
-Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. 
+Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. For each `InputFile` object, `file.localFile1 is the name of the file on the Tango host machine and `file.destFile` is what the name of the file should be on the VM. 
 
 #### runJob
 
