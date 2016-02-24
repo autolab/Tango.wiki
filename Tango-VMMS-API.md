@@ -6,21 +6,55 @@ Here are the functions necessary to implement the API. Note that for certain VMM
 
 #### initializeVM
 
-`initializeVM(self, vm)`. Creates a new VM instance for the VMMS from `vm`, which is a `TangoMachine` object defined in `tangoObjects.py`.
+```
+initializeVM(self, vm)
+``` 
+Creates a new VM instance for the VMMS from `vm`, which is a `TangoMachine` object defined in `tangoObjects.py`.
 
 #### waitVM
 
-`waitVM(self, vm, max_secs)`. Waits at most `max_secs` for a VM to be ready to run jobs. 
+```
+waitVM(self, vm, max_secs)
+```
+Waits at most `max_secs` for a VM to be ready to run jobs. 
 
 #### copyIn
 
-`copyIn(self, vm, inputFiles)`. Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. 
+```copyIn(self, vm, inputFiles)
+``` 
+Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. 
 
 #### runJob
 
-`runJob(self, vm, runTimeout, maxOutputFileSize)`. Runs the autodriver binary on the VM. The autodriver runs `make` on the VM (which in turn runs the job via the `Makefile` that was provided as a part of the input files for the job). The output from the autodriver most likely should be redirected to some feedback file to be used in the next method of the API. 
+```
+runJob(self, vm, runTimeout, maxOutputFileSize)
+``` 
+Runs the autodriver binary on the VM. The autodriver runs `make` on the VM (which in turn runs the job via the `Makefile` that was provided as a part of the input files for the job). The output from the autodriver most likely should be redirected to some feedback file to be used in the next method of the API. 
 
 #### copyOut
 
-`copyOut(self, vm, destFile)`. Copies the output file for the job out of the VM into `destFile` on the Tango host machine. 
+```
+copyOut(self, vm, destFile)
+``` 
+Copies the output file for the job out of the VM into `destFile` on the Tango host machine. 
 
+#### destroyVM
+
+```
+destroyVM(self, vm)
+``` 
+Removes a VM from the Tango system. 
+
+#### safeDestroyVM
+
+```
+safeDestroyVM(self, vm)
+```
+Removes a VM from the Tango system and makes sure that it has been removed. 
+
+#### getVMs
+
+```
+getVMs(self)
+```
+Returns a complete list of VMs associated with this Tango system. 
