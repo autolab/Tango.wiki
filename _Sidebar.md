@@ -23,7 +23,7 @@
 #### Docs
 
 - [[Tango REST API]]
-- Tango VMMS API
+- [[Tango VMMS API]]
 - [[Tango with Redis]]
 
 #### External Services
