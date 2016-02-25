@@ -25,7 +25,7 @@ Please feel free to use Tango at your school/organization. If you run into any p
 
 1. [Follow the steps to set up Tango](https://github.com/autolab/Tango/wiki/Set-up-Tango).
 2. [Read the documentation for the REST API](https://github.com/autolab/Tango/wiki/Tango-REST-API).
-3. Read the documentation for the VMMS API - coming soon.
+3. [Read the documentation for the VMMS API](https://github.com/autolab/Tango/wiki/Tango-VMMS-API).
 4. [Test whether Tango is set up properly and can process jobs](https://github.com/autolab/Tango/wiki/Testing-Tango).
 
 ## Contributing to Tango
