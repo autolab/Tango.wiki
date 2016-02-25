@@ -23,7 +23,7 @@ Waits at most `max_secs` for a VM to be ready to run jobs. Returns an error if t
 ```
 copyIn(self, vm, inputFiles)
 ``` 
-Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. For each `InputFile` object, `file.localFile1 is the name of the file on the Tango host machine and `file.destFile` is what the name of the file should be on the VM. 
+Copies the input files for a job into the VM. `inputFiles` is a list of `InputFile` objects defined in `tangoObjects.py`. For each `InputFile` object, `file.localFile` is the name of the file on the Tango host machine and `file.destFile` is what the name of the file should be on the VM. 
 
 #### runJob
 
