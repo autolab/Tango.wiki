@@ -29,7 +29,7 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     ```
 5. Ensure the image was built by running `docker images`; `tango_deployment` should appear in the list of images.
 
-6. Run the following command to run the image in a container with a bash shell. The `-p` flag will map `nginxPort` on the docker container to `localPort` on your local machine (or on the VM that docker is running in on the host machine) so that Tango is accessible from outside the docker container. 
+6. Run the following command to access the image in a container with a bash shell. The `-p` flag will map `nginxPort` on the docker container to `localPort` on your local machine (or on the VM that docker is running in on the local machine) so that Tango is accessible from outside the docker container. 
     ```sh
     $ docker run --privileged -p <localPort>:<nginxPort> -it tango_deployment /bin/bash
     ```
