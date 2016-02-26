@@ -1,5 +1,5 @@
 # Introduction
-This is a guide to setup a fully self-sufficient Tango deployment environment out-of-the-box using Docker. The suggested deployment pattern for Tango uses Nginx as a proxy and Supervisor as a process manager for Tango and its dependencies. All requests to Nginx are rerouted to a Tango process. 
+This is a guide to setup a fully self-sufficient Tango deployment environment out-of-the-box using Docker. The suggested deployment pattern for Tango uses Nginx as a proxy and Supervisor as a process manager for Tango and all its dependencies. All requests to Nginx are rerouted to a Tango process. 
 
 ## Details
 * Nginx default port - 8600
@@ -14,39 +14,36 @@ This is a guide to setup a fully self-sufficient Tango deployment environment ou
     ```sh
     $ git clone https://github.com/autolab/Tango.git; cd Tango
     ```
-2. Create a `config.py` file from the given template. Ensure that `USE_REDIS = True`.
+
+2. Create a `config.py` file from the given template.  
     ```sh
     $ cp config.template.py config.py
     ```
 
 3. Install docker on host machine by following instructions on the [docker installation page](https://docs.docker.com/installation/). Ensure docker is running by doing a `docker ps`.
 
-4. Run the following command to build the Tango deployment image. If you see `ERROR` during the supervisor start command, ignore it; the process needs to be started manually.  
+4. Run the following command to build the Tango deployment image. 
 
     ```sh
     $ docker build --tag="tango_deployment" .
     ```
 5. Ensure the image was built by running `docker images`; `tango_deployment` should appear in the list of images.
 
-6. Run the following command to run the image in a container with a bash shell.
+6. Run the following command to run the image in a container with a bash shell. The `-p` flag will map `nginxPort` on the docker container to `localPort` on your local machine (or on the VM that docker is running in on the host machine) so that Tango is accessible from outside the docker container. 
     ```sh
-    $ docker run --privileged -it tango_deployment /bin/bash
+    $ docker run --privileged -p <localPort>:<nginxPort> -it tango_deployment /bin/bash
     ```
-7. Now, inside the container running the image run the following series of commands. Again, ignore the `ERROR` during the `supervisor start` command.
+
+7. Now, inside the container, edit `config.py` with Docker container specific options (`COURSELABS` path, `OUTPUT` path, `DOCKER_VOLUME_PATH`, etc...). Furthermore, ensure that `USE_REDIS = True`.
+
+8. Run the following command to start supervisor, which will then start Tango and all its dependencies.
 
     ```sh
     $ service supervisor start
-    $ service nginx start
-    $ docker daemon &
     ```
-8. Edit `config.py` with Docker container specific options (`COURSELABS` path, `OUTPUT` path, etc.)
-9. Run the following command to login to the supervisor shell to start all processes. All four processes (2 tangos, jobManager, and redis) should now be running.
 
-    ```
-    $ supervisorctl
-    supervisor> start all
-    supervisor> exit
-    ```
-10. Run `curl localhost:8600` to ensure everything was setup correctly and that nginx is correctly routing requests. You should see a hello world message from Tango.
-11. Follow [these directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with setting up the localDocker VMMS for Tango within the Docker container. Note that this VMMS can be substituted for any other one on the list of supported VMMS's.
-12. Test the setup using [the testing guide](https://github.com/autolab/Tango/wiki/Testing-Tango).
+9. Run `curl localhost:<nginxPort>` to ensure everything was setup correctly and that Nginx is correctly routing requests. You should see a hello world message from Tango.
+
+10. Follow [these directions](https://github.com/autolab/Tango/wiki/Set-up-Local-Docker-VMMS) to get started with setting up the localDocker VMMS for Tango within the Docker container. Note that this VMMS can be substituted for any other one on the list of supported VMMS's.
+
+11. Test the setup using [the testing guide](https://github.com/autolab/Tango/wiki/Testing-Tango).
