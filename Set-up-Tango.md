@@ -38,6 +38,8 @@ This document outlines the steps needed to set up the Tango service.
     $ mkdir volumes
     ```
 
+If you are on OS X, append the --user flag when installing the dependencies to avoid permission errors
+
 ### Running Tango
 
 See [the start up guide](https://github.com/autolab/Tango/wiki/Running-Tango).
