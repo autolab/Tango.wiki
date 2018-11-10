@@ -1,6 +1,6 @@
 ### Introduction
 
-This is a guide to test whether the Tango server is functioning correctly. Make sure you have completed the [set-up guide for Tango](https://github.com/autolab/Tango/wiki/Setting-up-Tango) before attempting to follow the instructions below. We will be using the command-line client (`clients/tango-rest.py`) to send sample jobs to Tango via the REST interface. Example jobs to test Tango are also provided in the `clients/` directory. This guide assumes an instance of Tango is already up and running. If not, see the [start up guide](https://github.com/autolab/Tango/wiki/Running-Tango).
+This is a guide to test whether the Tango server is functioning correctly. Make sure you have completed the [set-up guide for Tango](https://autolab.github.io/docs/tango/) before attempting to follow the instructions below. We will be using the command-line client (`clients/tango-rest.py`) to send sample jobs to Tango via the REST interface. Example jobs to test Tango are also provided in the `clients/` directory. This guide assumes an instance of Tango is already up and running. If not, see the [start up guide](https://github.com/autolab/Tango/wiki/Running-Tango).
 
 ### Running a Sample Job with the Command-Line Client
 
